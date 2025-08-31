@@ -22,6 +22,9 @@ public class CatalogoArtefactos {
   }
 
   public Artefacto obtenerArtefactoMasPoderoso() {
+    if (conjuntoDeArtefactos == null || conjuntoDeArtefactos.isEmpty()) {
+      return null;
+    }
     int poderMaximo = -1;
     Artefacto artefactoMasPoderoso = null;
     for (Artefacto artefacto : conjuntoDeArtefactos) {
