@@ -10,4 +10,12 @@ public class Artefacto {
     poder = cantidadDePoder;
     tipo = unTipo;
   }
+
+  public String getNombre() {
+    return nombre;
+  }
+
+  public int getPoder() {
+    return poder;
+  }
 }
