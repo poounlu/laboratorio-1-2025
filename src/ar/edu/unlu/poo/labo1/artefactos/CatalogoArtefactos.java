@@ -25,14 +25,6 @@ public class CatalogoArtefactos {
     if (conjuntoDeArtefactos == null || conjuntoDeArtefactos.isEmpty()) {
       return null;
     }
-    int poderMaximo = -1;
-    Artefacto artefactoMasPoderoso = null;
-    for (Artefacto artefacto : conjuntoDeArtefactos) {
-      if (artefacto.getPoder() > poderMaximo) {
-        artefactoMasPoderoso = artefacto;
-        poderMaximo = artefacto.getPoder();
-      }
-    }
-    return artefactoMasPoderoso;
+    return Collections.max(conjuntoDeArtefactos, Comparator.comparing(Artefacto::getPoder));
   }
 }
