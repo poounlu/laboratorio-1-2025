@@ -22,6 +22,14 @@ public class CatalogoArtefactos {
   }
 
   public Artefacto obtenerArtefactoMasPoderoso() {
-    return null;
+    int poderMaximo = -1;
+    Artefacto artefactoMasPoderoso = null;
+    for (Artefacto artefacto : conjuntoDeArtefactos) {
+      if (artefacto.getPoder() > poderMaximo) {
+        artefactoMasPoderoso = artefacto;
+        poderMaximo = artefacto.getPoder();
+      }
+    }
+    return artefactoMasPoderoso;
   }
 }
