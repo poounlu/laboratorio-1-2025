@@ -20,9 +20,7 @@ public class CatalogoArtefactos {
   public Map<String, Integer> contarArtefactosPorTipo() {
     Map<String, Integer> cantidadArtefactosPorTipo = new HashMap<>();
     for (Artefacto artefacto : conjuntoDeArtefactos) {
-      String tipo = artefacto.getTipo();
-      int cantidad = cantidadArtefactosPorTipo.getOrDefault(tipo, 0);
-      cantidadArtefactosPorTipo.put(tipo, cantidad+1);
+      cantidadArtefactosPorTipo.merge(artefacto.getTipo(), 1, Integer::sum);
     }
     return cantidadArtefactosPorTipo;
   }
