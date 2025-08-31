@@ -21,11 +21,8 @@ public class CatalogoArtefactos {
     Map<String, Integer> cantidadArtefactosPorTipo = new HashMap<>();
     for (Artefacto artefacto : conjuntoDeArtefactos) {
       String tipo = artefacto.getTipo();
-      if (cantidadArtefactosPorTipo.containsKey(tipo)) {
-        cantidadArtefactosPorTipo.compute(artefacto.getTipo(), (k, cantidad) -> cantidad + 1);
-      } else {
-        cantidadArtefactosPorTipo.put(artefacto.getTipo(), 1);
-      }
+      int cantidad = cantidadArtefactosPorTipo.getOrDefault(tipo, 0);
+      cantidadArtefactosPorTipo.put(tipo, cantidad+1);
     }
     return cantidadArtefactosPorTipo;
   }
