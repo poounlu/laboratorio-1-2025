@@ -33,4 +33,8 @@ public class Artefacto {
   public int hashCode() {
     return Objects.hashCode(nombre);
   }
+
+  public String getTipo() {
+    return tipo;
+  }
 }
